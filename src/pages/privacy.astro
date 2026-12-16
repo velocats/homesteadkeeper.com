@@ -7,7 +7,7 @@ import { site } from '../data/site';
 const title = 'Privacy Policy | Homestead Keeper';
 const description = 'Privacy policy for Homestead Keeper, including local-first app records, optional iCloud sync, App Store purchases, support requests, retention, deletion, and third-party services.';
 
-const lastUpdated = 'June 26, 2026';
+const lastUpdated = 'December 16, 2026';
 
 const summaryCards = [
   ['No Homestead Keeper login', 'The app is designed for normal use without creating a Homestead Keeper web account.'],
@@ -26,13 +26,14 @@ const appDataRows = [
 ];
 
 const websiteDataRows = [
+  ['Printable buttons', 'The resource name and the action (download or print) are sent to FormSubmit once per resource and action per page load. No email or sign-up is required.', 'We use email notifications to gauge interest. Clicks cannot confirm completed downloads or printing. Direct PDF requests bypass this notification.'],
   ['Support form and email', 'Name, email address, topic, device/app details if provided, screenshots or files you choose to send, and the message content.', 'Used to respond to support requests, troubleshoot problems, and improve documentation or product quality.'],
   ['Website hosting and basic logs', 'Standard technical information such as IP address, browser type, requested page, and time of request may be processed by hosting or security providers.', 'Used to operate, secure, and troubleshoot the website.'],
 ];
 
 const thirdParties = [
   ['Apple', 'Provides iCloud sync, App Store purchases, subscriptions, restore purchases, and device-level services under your Apple ID and Apple privacy terms.'],
-  ['FormSubmit', 'Processes support form submissions from the website and forwards them to Homestead Keeper support email.'],
+  ['FormSubmit', 'Forwards support messages and printable button notifications to our team by email.'],
   ['Website hosting and email providers', 'Help deliver the website, receive support messages, protect the site, and operate normal email support.'],
 ];
 ---
@@ -91,7 +92,7 @@ const thirdParties = [
   </section>
 
   <section class="section">
-    <SectionHeader eyebrow="Website and support" title="Information collected when you contact support" body="Support is optional. If you email support or use the website form, you choose what to send." />
+    <SectionHeader eyebrow="Website and support" title="Website, printable downloads and support" body="Support is optional. If you email support or use the website form, you choose what to send." />
 
     <div class="table-wrap">
       <table>
@@ -131,6 +132,7 @@ const thirdParties = [
         {thirdParties.map(([name, body]) => <li><strong>{name}:</strong> {body}</li>)}
       </ul>
       <p>When you use Apple services, Apple handles that data under Apple's privacy terms and your Apple ID settings. When you submit a website support form, FormSubmit processes the message so it can be delivered to support.</p>
+      <p>Printable notifications include the resource and action. The site sends the site origin as the referrer and omits cookies from this request. FormSubmit and hosting providers may receive IP addresses, browser headers and request times as part of normal network processing. See <a class="text-link" href="https://formsubmit.co/privacy.pdf">FormSubmit’s privacy policy</a>.</p>
     </div>
   </section>
 
@@ -148,7 +150,7 @@ const thirdParties = [
       </article>
       <article class="card">
         <h3>Support messages</h3>
-        <p>Support emails and form submissions may be kept as long as needed to respond, troubleshoot, keep business records, and improve support. You can ask for support messages connected to your email address to be deleted.</p>
+        <p>Printable click notifications may be retained in our support mailbox to compare resource popularity. Support emails and form submissions may be kept as long as needed to respond, troubleshoot, keep business records, and improve support. You can ask for support messages connected to your email address to be deleted.</p>
       </article>
     </div>
   </section>

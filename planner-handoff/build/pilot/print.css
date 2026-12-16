@@ -1,0 +1,500 @@
+@font-face {
+  font-family: Inter;
+  src: url('../../../public/fonts/inter-latin-var.woff2');
+}
+
+@page {
+  size: letter;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --forest: #324b32;
+  --sage: #516747;
+  --rule: #adb6a8;
+  --gold: #aa6328;
+  --pale: #f0f4ed;
+}
+
+body {
+  margin: 0;
+  font: 10.5pt/1.37 Inter,sans-serif;
+  color: #293329;
+  print-color-adjust: exact;
+}
+
+article {
+  width: 8.5in;
+  height: 11in;
+  padding: .55in .8in .4in;
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+  justify-content: space-between;
+}
+
+article:last-child {
+  break-after: auto;
+}
+
+article>* {
+  flex-shrink: 0;
+}
+
+h1,h2,p {
+  margin: 0;
+}
+
+h1,h2,.brand {
+  font-family: Georgia,serif;
+  color: var(--forest);
+}
+
+h1 {
+  font-size: 27pt;
+  line-height: 1.13;
+  letter-spacing: -.7pt;
+  margin: 11pt 0 5pt;
+}
+
+h2 {
+  font-size: 14pt;
+  margin-bottom: 5pt;
+  line-height: 1.2;
+}
+
+.bar,.brand,.owner {
+  font-size: 9pt;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--sage);
+}
+
+.bar,footer,.row,.goal,.tiers,.download,.brand,.owner {
+  display: flex;
+  align-items: center;
+  gap: 14pt;
+}
+
+.bar {
+  justify-content: space-between;
+  border-top: 2pt solid var(--forest);
+  padding-top: 8pt;
+}
+
+.bar span {
+  font-weight: 500;
+  letter-spacing: .4pt;
+}
+
+footer {
+  border-top: .65pt solid var(--rule);
+  padding-top: 6pt;
+  font: 10pt Georgia;
+  color: var(--forest);
+  gap: 6pt;
+}
+
+.logo {
+  width: 20pt;
+  border-radius: 5pt;
+}
+
+footer span {
+  margin-left: auto;
+  font: 9pt Inter;
+}
+
+footer b {
+  border-left: 1pt solid var(--rule);
+  padding-left: 10pt;
+  margin-left: 4pt;
+}
+
+a {
+  color: var(--forest);
+  text-underline-offset: 2pt;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+}
+
+.COVER {
+  text-align: center;
+  padding-top: .85in;
+  padding-bottom: .95in;
+  align-items: center;
+}
+
+.brand {
+  font: 600 11pt Inter;
+  letter-spacing: 2pt;
+}
+
+.brand .logo {
+  width: 40pt;
+  border-radius: 10pt;
+}
+
+.COVER h1 {
+  font: normal 62pt/.99 Georgia;
+  letter-spacing: -2pt;
+}
+
+.COVER h1 i {
+  color: var(--sage);
+}
+
+.COVER p {
+  font: 13pt/1.55 Georgia;
+  white-space: pre-line;
+}
+
+.owner {
+  width: 88%;
+  font-size: 9pt;
+  letter-spacing: .7pt;
+  align-items: baseline;
+}
+
+.owner .line,.field,.tiers>div {
+  flex: 1;
+}
+
+.line {
+  height: 24pt;
+  border-bottom: .65pt solid var(--rule);
+  font: italic 11pt/24pt Georgia;
+  color: #365676;
+  white-space: nowrap;
+}
+
+.field,th,.goal,.calc {
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,td {
+  text-align: left;
+  border: .6pt solid var(--rule);
+  height: 24pt;
+}
+
+th {
+  height: 21pt;
+  background: var(--pale);
+  padding: 2pt 5pt;
+  white-space: nowrap;
+}
+
+th:first-child {
+  width: 37%;
+}
+
+aside {
+  background: #faf6ed;
+  border-left: 2pt solid #b98039;
+  padding: 8pt 11pt;
+  font-size: 10pt;
+}
+
+
+
+.BED .field:first-child {
+  flex: 1.25;
+}
+
+.BED .field:nth-child(2) {
+  flex: .74;
+}
+
+.grid,.mini {
+  background-image: linear-gradient(to right,#bcc6b8 .6pt,transparent .6pt),linear-gradient(to bottom,#bcc6b8 .6pt,transparent .6pt);
+  border: 1pt solid var(--sage);
+}
+
+.grid {
+  height: 3.975in;
+  background-size: calc(100% / 26) calc(100% / 15);
+}
+
+.diagram {
+  width: 370pt;
+  padding-inline: 35pt;
+  margin-inline: auto;
+  position: relative;
+}
+
+.diagram span {
+  position: absolute;
+  top: 0;
+  right: 3pt;
+}
+
+.mini {
+  display: flex;
+  height: 151pt;
+  background-size: 12.5% 25%;
+}
+
+.mini strong {
+  flex: 1;
+  text-align: center;
+  font: bold 22pt/147pt Georgia;
+  color: var(--forest);
+}
+
+.mini strong:first-child {
+  border-right: 2pt solid var(--forest);
+}
+
+.path {
+  text-align: center;
+  padding: 4pt;
+  border-bottom: 1pt dashed #786845;
+}
+
+.guide .bar {
+  font-size: 9pt;
+  letter-spacing: .35pt;
+  text-transform: none;
+}
+
+.guide:first-child .bar {
+  font: bold 15pt Georgia;
+  letter-spacing: -.2pt;
+  border-bottom: .7pt solid var(--rule);
+  padding-bottom: 9pt;
+}
+
+.guide:first-child .bar span {
+  font: 10pt Inter;
+}
+
+.guide td, .answer {
+  font: italic 11pt/1.35 Georgia;
+  color: #365676;
+  padding: 2pt 5pt;
+}
+
+.guide aside p + p {
+  margin-top: 6pt;
+}
+
+.guide aside strong {
+  color: #794317;
+}
+
+.BED th:first-child {
+  width: 12%;
+}
+
+.BED th:nth-child(2) {
+  width: 36%;
+}
+
+.BED th {
+  font-size: 9pt;
+}
+
+.tip,.note {
+  font-size: 9.5pt;
+  line-height: 1.32;
+}
+
+.tip {
+  color: var(--forest);
+  font-style: italic;
+}
+
+.goal {
+  gap: 6pt;
+  padding-block: 6pt;
+  border-block: .8pt solid var(--rule);
+  justify-content: space-between;
+}
+
+.check {
+  font-weight: 400;
+}
+
+.check:before {
+  content: "";
+  display: inline-block;
+  width: 9pt;
+  height: 9pt;
+  border: 1pt solid var(--sage);
+  vertical-align: -1pt;
+  margin-right: 4pt;
+}
+
+.note+table,table+.note,.row+.note,.note+.row,table+.row,.calc+.note {
+  margin-top: 5pt;
+}
+
+.calc {
+  display: grid;
+  grid-template-columns: 118pt 1fr 85pt;
+  align-items: center;
+}
+
+.calc span {
+  font-weight: 400;
+  color: #293329;
+}
+
+.sources {
+  font: 9pt/1.45 Inter;
+}
+
+.sources a {
+  display: block;
+}
+
+.FOOD td {
+  height: 22pt;
+}
+
+.FOOD .note {
+  font-size: 9pt;
+}
+
+.FOOD th {
+  font-size: 9pt;
+}
+
+.FOOD th:first-child {
+  width: 27%;
+}
+
+.FOOD .field:first-child {
+  flex: 1.6;
+}
+
+.MANUAL .row+.row {
+  margin-top: 5pt;
+}
+
+.MANUAL .line {
+  height: 22pt;
+  line-height: 22pt;
+}
+
+.MANUAL h2 {
+  border-left: 2.5pt solid var(--sage);
+  padding: 3pt 7pt;
+  margin-bottom: 6pt;
+  background: var(--pale);
+}
+
+.MANUAL .note {
+  border-left: 2pt solid var(--sage);
+  padding-left: 9pt;
+}
+
+.APP h1 {
+  font-size: 33pt;
+}
+
+.APP header p {
+  font: 14pt/1.45 Georgia;
+}
+
+.APP footer span {
+  display: none;
+}
+
+.APP footer b {
+  margin-left: auto;
+}
+
+.benefits>div {
+  display: grid;
+  grid-template-columns: 160pt 1fr;
+  gap: 10pt;
+  padding: 12pt 0;
+  border-top: .7pt solid var(--rule);
+}
+
+.tiers {
+  align-items: start;
+  background: var(--pale);
+  padding: 13pt;
+  gap: 22pt;
+}
+
+.download {
+  justify-content: space-between;
+}
+
+.download h2 {
+  font-size: 20pt;
+}
+
+.badge {
+  display: block;
+  width: 112pt;
+  margin: 9pt 0;
+}
+
+.qr {
+  text-align: center;
+  font-size: 9pt;
+}
+
+.qr img {
+  display: block;
+  width: 93pt;
+  margin: 0 auto 3pt;
+  image-rendering: pixelated;
+  border: 9pt solid white;
+}
+
+.APP canvas {
+  height: 110pt;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.COVER.household h1 {font-size: 55pt;}
+.record td {height: 27pt;}
+.record th:first-child {width: 30%;}
+.record th {font-size: 9pt;}
+.record .grid {height: 3.7in; background-size: calc(100% / 26) calc(100% / 14);}
+.RESTOCK td, .POWER td, .YEAR td, .PANTRY td, .STORE td, .STOCK td, .record.guide td {height: 24pt;}
+.WELCOME p {line-height: 1.45;}
+.record .field {min-width: 0;}
+.sources a {display: inline;}
+.goal {font-size: 9pt;}
+.directory {display: grid; grid-template-columns: 1fr 1fr; gap: 22pt;}
+.directory section + section {margin-top: 6pt;}
+.directory h2 {font-size: 12pt; margin-bottom: 3pt;}
+.directory a {
+  display: flex;
+  justify-content: space-between;
+  text-decoration: none;
+  border-bottom: .5pt solid #ccd3c8;
+  font-size: 9.5pt;
+  line-height: 14.8pt;
+}
+.directory span {padding-left: 4pt; font-weight: 600;}
+.INDEX.household .directory a {line-height: 23pt;}
+.INDEX.household .directory section + section {margin-top: 18pt;}
+.WELCOME p {font-size: 11pt;}
+.APP.household h1 {font-size: 28pt;}
+.APP .bar {min-height: 24pt;}
+footer a {font: 9pt Inter; text-decoration: none;}

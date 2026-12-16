@@ -1,3 +1,4 @@
+import { sheets } from './printables';
 import { site } from './site';
 
 export const breadcrumbLabels: Record<string, string> = {
@@ -24,7 +25,9 @@ export const breadcrumbLabels: Record<string, string> = {
   'property-and-infrastructure-maintenance-records': 'Property Maintenance Records',
   'moving-homestead-records-off-spreadsheets': 'Off Spreadsheets',
   macos: 'Mac App',
-  planner: 'Free Planner',
+  planner: 'Free Planners',
+  'household-preparedness': 'Household Preparedness',
+  ...Object.fromEntries(sheets.map(sheet => [sheet.slug, sheet.name])),
   playbook: 'Playbook',
   pricing: 'Pricing',
   privacy: 'Privacy',

@@ -21,7 +21,7 @@ export const navItems = [
   { href: '/features', label: 'Features' },
   { href: '/use-cases', label: 'Use Cases' },
   { href: '/guides', label: 'Guides' },
-  { href: '/planner', label: 'Free Planner' },
+  { href: '/planner', label: 'Free Planners' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/support', label: 'Support' },
 ];

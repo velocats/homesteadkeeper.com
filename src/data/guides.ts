@@ -409,6 +409,7 @@ export const guides: Guide[] = [
     limitation:
       'This guide organizes garden planning and record keeping. It does not provide planting-date, climate-zone, or pest-treatment recommendations. Those depend on your local conditions and are best confirmed with your local extension service.',
     related: [
+      { title: 'Free garden bed layout planner', href: '/planner/garden-bed-layout-planner/', summary: 'Sketch beds and paths to scale and plan crop spacing.' },
       { title: 'Free garden planting and harvest log', href: '/planner/garden-planting-harvest-log/', summary: 'Print a blank crop record and see a completed example with consistent harvest units.' },
       { title: 'Garden records', href: '/features/garden', summary: 'Bed layouts, crop placement, planting records, harvests, and garden season reports.' },
       { title: 'Garden planning and harvest tracking', href: '/use-cases/gardeners', summary: 'Bed layouts, planting records, and harvest history in one place.' },
@@ -482,6 +483,7 @@ export const guides: Guide[] = [
     limitation:
       'Homestead Keeper records what you preserved and where it is stored. It does not provide canning recipes, processing times, altitude adjustments, or food-safety guidance. Follow tested, current preservation instructions from a reliable food-safety source.',
     related: [
+      { title: 'Free pantry and food storage inventory', href: '/planner/pantry-food-storage-inventory/', summary: 'Track lots and dates on paper before adding each batch to your records.' },
       { title: 'Food preservation records', href: '/features/food-preservation', summary: 'Track what you canned, froze, dried, and stored, connected to the harvests they came from.' },
       { title: 'Pantry inventory', href: '/use-cases/pantry-inventory', summary: 'Track pantry, freezer, and preserved food inventory with low-stock and expiration visibility.' },
       { title: 'Garden records', href: '/features/garden', summary: 'Bed layouts, crop placement, planting records, harvests, and garden season reports.' },
@@ -557,6 +559,7 @@ export const guides: Guide[] = [
     limitation:
       'This guide is about what to record and organize. It does not cover legal documents, insurance requirements, or estate planning, which should involve a qualified professional if they apply to your situation.',
     related: [
+      { title: 'Household Operating Manual worksheet', href: '/planner/household-operating-manual/', summary: 'Print permanent instructions to keep alongside the temporary handoff.' },
       { title: 'Free farm sitter handoff checklist', href: '/planner/farm-sitter-handoff-checklist/', summary: 'Print a two-page caretaker handoff and see a completed weekend example.' },
       { title: 'Reports and exports', href: '/features/reports', summary: 'Homestead, cost, production, inventory, maintenance, and handoff summaries with PDF and CSV export.' },
       { title: 'Build a record system', href: '/playbook', summary: 'A ten-step guide to setting up homestead records that you will actually keep.' },
@@ -700,6 +703,7 @@ export const guides: Guide[] = [
     limitation:
       'This guide is about record keeping. It is not an inspection standard and does not substitute for professional inspection, code compliance, or licensed service on wells, septic, electrical, or structural systems.',
     related: [
+      { title: 'Free Household Preparedness Planner', href: '/planner/household-preparedness/', summary: 'Count supplies, check emergency kits and set a date for your next review.' },
       { title: 'Rural property records', href: '/use-cases/rural-property-owners', summary: 'Property, equipment, places, and seasonal work records for rural homes.' },
       { title: 'Equipment maintenance records', href: '/guides/equipment-maintenance-records', summary: 'What to log for each machine and how to set intervals you will follow.' },
       { title: 'Homestead maintenance app', href: '/use-cases/homestead-maintenance-app', summary: 'Maintenance records across equipment, property systems, coops, and wells.' },

@@ -1,0 +1,10 @@
+---
+import PlannerLanding from '../../components/PlannerLanding.astro';
+import { sheets } from '../../data/printables';
+
+export function getStaticPaths() {
+  return sheets.map(sheet => ({params: {slug: sheet.slug}, props: {sheet}}));
+}
+const { sheet } = Astro.props;
+---
+<PlannerLanding sheet={sheet} edition={sheet.id === 'BED' ? 'complete' : 'preparedness'} />

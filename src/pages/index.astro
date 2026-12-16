@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import AppStoreBadge from '../components/AppStoreBadge.astro';
 import SectionHeader from '../components/SectionHeader.astro';
+import InternalLinkCards from '../components/InternalLinkCards.astro';
+import { planners } from '../data/printables';
 import Showcase from '../components/Showcase.astro';
 import { appStoreReviews, newFeatures, site } from '../data/site';
 import { assetPath, sitePath } from '../utils/paths';
@@ -136,6 +138,14 @@ const showcases = [
       <li><a href={sitePath('/use-cases/hobby-farms/')}>Hobby farms</a></li>
       <li><a href={sitePath('/use-cases/rural-property-owners/')}>Rural properties</a></li>
     </ul>
+  </section>
+
+  <section class="section" aria-labelledby="free-planners">
+    <SectionHeader eyebrow="Free printables" headingId="free-planners" title="Start on paper" body="Download a planner or print just the sheets you need. No email or account required." />
+    <InternalLinkCards links={[
+      ...Object.values(planners).map(item => ({title:item.name,href:item.path,summary:item.description})),
+      {title:'All 13 worksheets and checklists', href:'/planner/#focused-logs', summary:'Choose a garden grid, food or water calculator, maintenance log or caretaker handoff.'},
+    ]} />
   </section>
 
   <section class="section reviews-section" aria-labelledby="reviews-title">

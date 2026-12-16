@@ -18,38 +18,24 @@ const attributes = { class: className, 'data-printable-name': name, 'data-printa
 )}
 
 <script>
-  // One notification per sheet/action per visit, even with multiple buttons.
+  import { site } from '../data/site';
+
+  // Count the first click per resource/action on this page load.
+  const published = location.origin === site.url || location.origin === site.url.replace('://', '://www.');
   const sent = new Set<string>();
 
   async function notify(name: string, action: string) {
-    let ip = 'unavailable';
-    try {
-      const response = await fetch('https://api.ipify.org?format=json', {
-        cache: 'no-store',
-        signal: AbortSignal.timeout(3000),
-      });
-      if (response.ok) ip = (await response.json()).ip || 'unavailable';
-    } catch { /* Notification still sends if IP lookup fails. */ }
-
-    const now = new Date();
     try {
       await fetch('https://formsubmit.co/ajax/support@quiettoolsapps.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         keepalive: true,
+        credentials: 'omit',
+        referrerPolicy: 'origin',
         body: JSON.stringify({
-          _subject: `${name} ${action === 'download' ? 'downloaded' : 'printed'}`,
-          _template: 'table',
-          event: action === 'download' ? 'Printable PDF download' : 'Printable print request',
-          action,
-          ...(action === 'print' ? { note: 'Print button clicked; the browser cannot confirm completed printing.' } : {}),
+          _subject: `${name} · ${action} button click`,
           printable: name,
-          ip_address: ip,
-          time_utc: now.toISOString(),
-          time_local: now.toString(),
-          page: location.href,
-          referrer: document.referrer || '(direct)',
-          user_agent: navigator.userAgent,
+          action: `${action} button click`,
         }),
       });
     } catch { /* Email failures must never interrupt printing or downloading. */ }
@@ -60,7 +46,7 @@ const attributes = { class: className, 'data-printable-name': name, 'data-printa
       const { printableName: name, printableAction: action } = element.dataset;
       if (!name || !action) return;
       const key = `${action}:${name}`;
-      if (!sent.has(key)) {
+      if (published && !sent.has(key)) {
         sent.add(key);
         void notify(name, action);
       }
