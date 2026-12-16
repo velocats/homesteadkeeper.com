@@ -17,7 +17,21 @@ Design source of truth for the planner itself lives with the app repo at
 
 ## Free planner expansion · initiative plan
 
-**Phases 1–5 approved. Phase 6 prepared locally, awaiting review and explicit publication approval, 16 December 2026.** The handoff above describes the original edition. This section is the working plan for its successor. The owner’s seven-phase brief governs approvals. Keep access free and registration-free. Preserve /planner/, /planner/Homestead-Keeper-Planner.pdf and all five existing printable pages and PDFs.
+**Phases 1–6 approved. Phase 7 published and verified, notification delivery unconfirmed, 16 December 2026.** The handoff above describes the original edition. This section is the working plan for its successor. The owner’s seven-phase brief governs approvals. Keep access free and registration-free. Preserve /planner/, /planner/Homestead-Keeper-Planner.pdf and all five existing printable pages and PDFs.
+
+### Phase 7 · Published 16 December 2026
+
+Revision 5afe4a9 on main was deployed by [GitHub Pages](https://github.com/velocats/homesteadkeeper.com/actions/runs/49906768738) at 21:16 UTC. The 74-page build passed the CSS audit with three existing legacy printable color warnings.
+
+- [Complete Homestead Planner](https://homesteadkeeper.com/planner/) · [59-page PDF](https://homesteadkeeper.com/planner/Homestead-Keeper-Planner.pdf)
+- [Household Preparedness Planner](https://homesteadkeeper.com/planner/household-preparedness/) · [26-page PDF](https://homesteadkeeper.com/planner/household-preparedness-planner.pdf)
+- [Seven-page Companion Guide](https://homesteadkeeper.com/planner/planner-companion-guide.pdf) · [13 individual printables](https://homesteadkeeper.com/planner/#focused-logs)
+
+**Production verification.** All 67 sitemap URLs returned the new navigation and correct canonical URLs, including all 58 pre-launch entries. Verified robots and sitemap index, homepage, mobile menu, 15 resource pages at widths from 320 to 1440 px, expanded previews, download controls and published privacy wording. All 16 public PDFs matched the local files byte for byte, including both working planners’ guide links, App Store targets and decoded QR destinations.
+
+**Notification follow-up.** One mobile download click on Household Preparedness was labeled [TEST - launch verification, exclude from counts]. The PDF matched. The browser initiated one FormSubmit notification but received no response. A separate OPTIONS connectivity check also timed out. Check the support mailbox before any further testing. Email delivery remains unconfirmed.
+
+**After launch.** Configure Apple campaigns when approved links are available. After Preparedness and Operating Manual ship publicly, verify the released UI, feature availability and Free/Pro limits before refreshing the website, planner closing pages and related worksheet copy.
 
 ### Phase 6 · Website and downloads
 
@@ -26,7 +40,7 @@ Design source of truth for the planner itself lives with the app repo at
 **Permanent routes** under `https://homesteadkeeper.com/planner/`:
 
 - Existing index and `Homestead-Keeper-Planner.pdf` (59 pages). Preserve the original download and focused-logs anchors.
-- New `household-preparedness/` and `household-preparedness-planner.pdf` (26 pages). Both planner pages and PDF introductions link to `planner-companion-guide.pdf` (7 worked examples). The PDF links resolve publicly after publication.
+- New `household-preparedness/` and `household-preparedness-planner.pdf` (26 pages). Both planner pages and PDF introductions link to `planner-companion-guide.pdf` (7 worked examples). The guide URL was verified in production.
 - Each worksheet slug has a trailing-slash landing page and a sibling PDF with the same slug plus `.pdf`. Existing slugs are `egg-production-log`, `equipment-maintenance-log`, `homestead-maintenance-checklist`, `garden-planting-harvest-log` and `farm-sitter-handoff-checklist`.
 - New slugs are `emergency-water-calculator`, `emergency-water-storage-inventory`, `emergency-food-calorie-calculator`, `pantry-food-storage-inventory`, `emergency-supplies-inventory`, `inventory-restocking-worksheet`, `garden-bed-layout-planner` and `household-operating-manual`. The last includes MORE. No redirects needed.
 
@@ -36,7 +50,7 @@ Design source of truth for the planner itself lives with the app repo at
 
 **Campaign decision.** Current Apple URLs have no campaign tokens. If desired, obtain Apple-generated URLs for each working PDF, each planner landing page and a worksheet landing-page group, splitting high-interest sheets as needed. The guide and standalone PDFs have website footers only. A dedicated Apple destination there would require an approved link placement. Keep QR codes matched to their edition’s badge. [Apple campaign reporting](https://developer.apple.com/help/app-store-connect/view-app-analytics/manage-campaigns/) uses provider and campaign tokens, a 24-hour first-download window and minimum reporting thresholds. Use aggregate results only.
 
-**Publication checklist.** Review the local pages and privacy notice. Decide on campaign URLs and obtain explicit publication approval. Publish assets and pages together, refresh cached copies of the existing PDF, then verify old and new URLs, direct guide links, mobile and desktop, QR codes, sitemap, robots and notifications with authorized testing. Record the live revision and date during Phase 7.
+**Publication checklist.** Completed in Phase 7. Campaign setup was deferred by owner decision. See the notification follow-up above.
 
 ### Phase 5 · Reviewed editions with Phase 6 links
 
@@ -180,8 +194,7 @@ Use compact source names with clickable references on each affected sheet, inclu
 
 ### Decisions and remaining gates
 
-- **Current gate.** Phase 6 ready for owner review. Review the publication checklist above before any deployment.
-- **Phase 7** requires explicit publication approval. No deployment is authorized by content approval.
+- **Launch complete.** Publication was explicitly approved. Remaining follow-ups are recorded under Phase 7.
 
 ### Phase 3 · Revised design pilots
 
