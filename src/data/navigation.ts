@@ -6,6 +6,8 @@ export const breadcrumbLabels: Record<string, string> = {
   'homestead-planner': 'Homestead Planner Comparison',
   faq: 'FAQ',
   features: 'Features',
+  preparedness: 'Preparedness',
+  'operating-manual': 'Operating Manual',
   guides: 'Guides',
   equipment: 'Equipment',
   'egg-production-log': 'Egg Production Log',

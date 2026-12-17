@@ -1,0 +1,43 @@
+---
+import FeaturePage from '../../components/FeaturePage.astro';
+
+const sections = [
+  {
+    title: 'Start with one morning chore',
+    body: [
+      'In version 2026.12.15, open the Operating Manual card on your Homestead. You can also reach it from Property or Preparedness.',
+      'Walk through a routine as if you were showing a neighbor around. For morning chicken care, write down where the feed is, how much to give the flock, which waterers to check and which gate to latch on the way out.',
+    ],
+  },
+  {
+    title: 'Connect instructions to the property',
+    body: [
+      'Link a procedure to the animals, equipment or places it describes. A pump house entry can point to the well pump, describe where to find the water shutoff and list the person to call if something looks wrong.',
+      'Keep everyday routines here year-round. When a sitter takes over for a weekend, add the dates and any temporary changes to a separate handoff checklist.',
+    ],
+  },
+  {
+    title: 'Print a page or build a binder',
+    body: [
+      'Use Print on a procedure or section to print it free. Leave the morning routine in the feed room or keep a copy of the shutoff instructions by the door.',
+      'With Pro, combine sections in a binder and include inventory, restock and summary pages. Preview the binder before you print, save or share it. The app leaves sensitive details out by default. Review the options before sharing a copy.',
+    ],
+  },
+];
+---
+
+<FeaturePage
+  title="Homestead Operating Manual and Printable Binder | Homestead Keeper"
+  description="Write down animal care, daily chores, shutoff locations and who to call. Print a routine for a farm sitter or build a homestead binder with Pro."
+  path="/features/operating-manual"
+  eyebrow="Operating Manual"
+  h1="Write down how your homestead runs"
+  intro="Could a neighbor take over tomorrow morning? The Homestead Operating Manual puts daily routines, shutoff locations and important contacts in one place, ready to print."
+  sections={sections}
+  screenshots={[]}
+  guides={[
+    { title: 'Household Operating Manual worksheet', href: '/planner/household-operating-manual/', summary: 'Draft a routine on paper as you walk through it.' },
+    { title: 'Farm sitter handoff checklist', href: '/planner/farm-sitter-handoff-checklist/', summary: 'Leave trip dates, temporary changes and special care notes.' },
+    { title: 'Preparedness', href: '/features/preparedness/', summary: 'Check food, water, fuel and emergency kits before you leave.' },
+  ]}
+/>

@@ -35,7 +35,7 @@ export const planners = {
       ['Check supplies and kits', 'Count what’s packed once, review dates, rotate stock and make a shopping list using the supplies you can actually reach.'],
       ['Agree on a plan', 'Choose emergency contacts, meeting places, evacuation routes and shelter arrangements. File household operating instructions and a caretaker handoff.'],
     ],
-    benefit: 'Group supplies in Inventory, find preservation batches and set recurring reminders to check emergency kits. Use Emergency Prep to keep emergency records together.',
+    benefit: 'Use Preparedness to estimate days of food, water and fuel, check emergency kits and see what to restock.',
   },
 };
 
@@ -47,8 +47,8 @@ export const sheets = [
     steps:['Choose US gallons or liters for every entry. Multiply the people in your home by the daily amount you choose and add extra uses once.',
       'Count actual water in each container, including bottles packed in bags. Subtract an animal allocation only if it is still in the household total.',
       'Divide confirmed water by daily use and round down to full days. Divide the gap by the volume you can put in each new container and round up.'],
-    tip:'Inventory keeps supplies organized. Set a reminder to revisit the count after a change in household size.',
-    related:['STORE','FOOD'], feature:'inventory',
+    tip:'Mark drinking water in Inventory and compare your estimated days on hand with your household goal.',
+    related:['STORE','FOOD'], feature:'preparedness',
   },
   {
     id:'STORE', slug:'emergency-water-storage-inventory', name:'Emergency Water Storage Inventory',
@@ -67,8 +67,8 @@ export const sheets = [
     steps:['Group people with similar daily needs and add the group totals. A calorie estimate alone cannot tell you whether meals meet everyone’s nutritional needs.',
       'Use the package total or multiply servings by calories per serving. For bulk foods match edible weight and preparation state to reliable nutrition data.',
       'Count only foods you can use with available water, refrigeration and fuel. If some values are unknown, treat the result as a lower bound.'],
-    tip:'Search stored food and preservation batches in Homestead Keeper when you update the paper calculation.',
-    related:['PANTRY','WATER'], feature:'food-preservation',
+    tip:'Enter calories for stored food to estimate how many days it could feed your household.',
+    related:['PANTRY','WATER'], feature:'preparedness',
   },
   {
     id:'PANTRY', slug:'pantry-food-storage-inventory', name:'Pantry and Food Storage Inventory',
@@ -98,7 +98,7 @@ export const sheets = [
       'List each need and subtract only the part already included in earlier rows. Separate simultaneous uses require their own units.',
       'Compare the combined requirement with your desired minimum. Subtract available stock from the larger target, then round purchases up to whole packs.'],
     tip:'Check recent inventory activity and record purchases as you replenish supplies.',
-    related:['STOCK','PANTRY'], feature:'inventory',
+    related:['STOCK','PANTRY'], feature:'preparedness',
   },
   {
     id:'BED', slug:'garden-bed-layout-planner', name:'Garden Bed Layout Planner',
@@ -117,8 +117,8 @@ export const sheets = [
     steps:['Choose one system or routine. Give it a short ID that matches the property map and any caretaker handoff.',
       'Describe normal conditions and where approved instructions and supplies are kept. Leave technical work to authorized professionals.',
       'Record who to call and when to stop. Put the same ID on the continuation page and number extra copies in order.'],
-    tip:'Keep service records with equipment and use reminders to review instructions. A Property Handoff report helps prepare for a caretaker visit.',
-    related:['STOCK','BED'], feature:'reports',
+    tip:'Link routines to equipment, animals and places in the Operating Manual. Print a single procedure or section free.',
+    related:['STOCK','BED'], feature:'operating-manual',
   },
 ];
 

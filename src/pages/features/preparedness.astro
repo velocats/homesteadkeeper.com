@@ -1,0 +1,43 @@
+---
+import FeaturePage from '../../components/FeaturePage.astro';
+
+const sections = [
+  {
+    title: 'Start with the supplies you already have',
+    body: [
+      'In version 2026.12.15, Emergency Prep becomes Preparedness. Your emergency records stay in place. Link them to supplies in Inventory so you only have one count to keep up to date.',
+      'If you’re just starting out, choose Already have it when adding stock in Inventory. You can count the cans on the shelf without looking up an old receipt or recording a new purchase.',
+    ],
+  },
+  {
+    title: 'How many days would it last?',
+    body: [
+      'Set your household size and a goal in days. In the Preparedness section of your supply records, mark drinking water and enter calories for food. The app uses Inventory and Food & Pantry to estimate how long each supply will last. You decide whether expired supplies count.',
+      'For fuel, choose the inventory items that hold each type and enter how much you use per day or week. You’ll see separate estimates for fuels like propane and gasoline. Update your usage when the season changes.',
+    ],
+  },
+  {
+    title: 'Check the go-bag and the truck',
+    body: [
+      'Make a kit for each place you keep emergency supplies. Compare the contents of your go-bag or vehicle kit with inventory, then check the restock list before your next trip to town.',
+      'Keep the instructions for using those supplies in the Operating Manual. For example, write down where the spare batteries are stored and which lantern takes them.',
+    ],
+  },
+];
+---
+
+<FeaturePage
+  title="Household Preparedness and Emergency Kits | Homestead Keeper"
+  description="Plan household supplies with estimates for food, drinking water and fuel. Check emergency kits against inventory and see what to restock."
+  path="/features/preparedness"
+  eyebrow="Preparedness"
+  h1="How long would your supplies last?"
+  intro="If you’re prepping for a week of snowstorms, a full pantry only tells part of the story. Compare your food, drinking water and fuel with your household goal to see what might run short first."
+  sections={sections}
+  screenshots={[]}
+  guides={[
+    { title: 'Free Household Preparedness Planner', href: '/planner/household-preparedness/', summary: 'Count supplies on paper and work through your food and water needs.' },
+    { title: 'Inventory restocking worksheet', href: '/planner/inventory-restocking-worksheet/', summary: 'Turn your count into a shopping list.' },
+    { title: 'Homestead Operating Manual', href: '/features/operating-manual/', summary: 'Leave instructions for the people who may need those supplies.' },
+  ]}
+/>

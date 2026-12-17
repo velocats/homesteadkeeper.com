@@ -71,7 +71,8 @@ export const managementAreas = [
   ['Bees & Hives', 'Record hive inspections, queen notes, feeding, treatments, splits, swarms, honey harvests, and equipment.'],
   ['Off-grid Systems', 'Track solar, batteries, generators, propane, water storage, backup power, filters, and seasonal checks.'],
   ['Forestry', 'Track tree work, fire mitigation, wood lots, brush clearing, storm cleanup, and property access tasks.'],
-  ['Emergency Prep', 'Track stored water, food, first aid, generator readiness, batteries, documents, and expiration dates.'],
+  ['Preparedness', 'Compare food, drinking water and fuel with household goals and check emergency kits.'],
+  ['Operating Manual', 'Record daily routines, animal care, shutoffs and who to call.'],
   ['Places', 'Organize work by coops, barns, gardens, sheds, pastures, apiaries, pump houses, pantries, and other real locations.'],
   ['Reports & Exports', 'Review homestead summaries, cost summaries, logbooks, animal care, production, inventory, maintenance, and handoff reports.'],
 ] as const;
@@ -92,13 +93,13 @@ export const pricingTiers = [
     name: 'Free',
     price: '$0',
     note: 'For trying Homestead Keeper with real records.',
-    features: ['Up to 20 total items', 'Calendar and reminders', 'Field Log entries', 'Cedar Ridge demo homestead', 'Data stored on your Apple devices'],
+    features: ['Up to 20 total items', 'Calendar and reminders', 'Print one Operating Manual procedure or section at a time', 'Field Log entries', 'Cedar Ridge demo homestead', 'Data stored on your Apple devices'],
   },
   {
     name: 'Pro',
     price: '$2.99/mo · $19.99/yr · $39.99 lifetime',
     note: 'Unlock the full toolkit for a whole homestead, backyard farm, or rural property.',
-    features: ['Unlimited items', 'PDF and CSV exports', 'Backup export and restore/import', 'QR label printing/export', 'Documents and advanced recurring schedules where supported'],
+    features: ['Unlimited items', 'Multi-section Operating Manual binders', 'PDF and CSV exports', 'Backup export and restore/import', 'QR label printing/export', 'Documents and advanced recurring schedules where supported'],
     highlighted: true,
   },
   {
@@ -132,6 +133,8 @@ export const faqs = [
 // Announcement cards shown on the home and features pages. Keep each to a heading and
 // a sentence or two, and link to the page that covers the feature in more depth.
 export const newFeatures = [
+  { title: 'Preparedness', href: '/features/preparedness', body: 'Emergency Prep is now Preparedness. See how many days your food, drinking water and fuel could last, check emergency kits against inventory and see what to restock.' },
+  { title: 'Homestead Operating Manual', href: '/features/operating-manual', body: 'Give a neighbor the morning feeding routine, show them where the water shutoff is and leave a number to call. Print one procedure or section free, or build a binder with Pro.' },
   { title: 'Herds and flocks', href: '/features/animals', body: 'Keep animals together in a named herd, flock, or group, like “Waylon’s Does.” Each herd lists its members with sold and past animals kept separate, and a Herd menu on the Animals screen shows one herd at a time.' },
   { title: 'Property boundaries', href: '/workflows/map-usage', body: 'Trace your property line on the satellite map by tapping its corners and see the acreage. If you know the figure from your deed or survey, enter it and the app shows it everywhere. Included in the Free plan.' },
   { title: 'Pastures and fence lines', href: '/workflows/map-usage', body: 'Draw pastures and other named areas, each in its own color with its own acreage, and draw fence lines to see how many feet of fence you have. Link them to a Place or a Fence or Gate item to see the numbers there too.' },
@@ -146,6 +149,8 @@ export const featureLinks = [
   { title: 'Garden records', href: '/features/garden', summary: 'Bed layouts, crop placement, planting records, harvests, and garden season reports.' },
   { title: 'Equipment maintenance', href: '/features/equipment', summary: 'Service history, repairs, fuel, parts, manuals, warranties, and maintenance reminders.' },
   { title: 'Inventory and supplies', href: '/features/inventory', summary: 'Feed, seeds, medicine, fuel, filters, low stock, expirations, and storage locations.' },
+  { title: 'Preparedness', href: '/features/preparedness', summary: 'Household goals, days of food, water and fuel, emergency kits and restocking.' },
+  { title: 'Homestead Operating Manual', href: '/features/operating-manual', summary: 'Printable routines, animal care instructions, shutoffs and contacts.' },
   { title: 'Food preservation', href: '/features/food-preservation', summary: 'Canning batches, freezer and dehydrated food, ferments, and root cellar storage.' },
   { title: 'Beekeeping records', href: '/features/bees', summary: 'Hive inspections, queen notes, feeding, treatments, splits, swarms, and honey harvests.' },
   { title: 'Reminders and chores', href: '/features/reminders', summary: 'One-time, recurring, and seasonal work with overdue alerts and calendar views.' },
