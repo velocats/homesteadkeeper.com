@@ -76,6 +76,88 @@ const nextUrl = `${site.url}/support/thanks/`;
 
       <p class="fine-print">This form sends your message to {site.supportEmail}. Do not include passwords, payment details, or private records you do not want to share.</p>
       <button class="button primary" type="submit">Send message</button>
+      <p role="status"></p>
+      <div data-fallback hidden>
+        <p><a class="text-link" data-draft href={`mailto:${site.supportEmail}`}>Open an email draft</a> and send it from your email app, or copy your request to {site.supportEmail}.</p>
+        <button type="button" class="button" data-copy>Copy request</button>
+        <textarea hidden readonly rows="6" aria-label="Request to copy"></textarea>
+      </div>
     </form>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.support-form').forEach((form) => {
+    const send = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const status = form.querySelector<HTMLElement>('[role="status"]')!;
+    const fallback = form.querySelector<HTMLElement>('[data-fallback]')!;
+    const draft = fallback.querySelector<HTMLAnchorElement>('[data-draft]')!;
+    const copy = fallback.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const manual = fallback.querySelector<HTMLTextAreaElement>('textarea')!;
+    const recipient = draft.href;
+
+    function updateDraft() {
+      const fields = new FormData(form);
+      const body = [
+        `Name: ${fields.get('name')}`,
+        `Email: ${fields.get('email')}`,
+        `Topic: ${fields.get('topic')}`,
+        fields.get('device') && `Device: ${fields.get('device')}`,
+        fields.get('app_version') && `App version: ${fields.get('app_version')}`,
+      ].filter(Boolean).join('\r\n') + '\r\n\r\n' + fields.get('message');
+      manual.value = body;
+      draft.href = recipient + '?subject=Homestead%20Keeper%20support&body=' + encodeURIComponent(body);
+      copy.textContent = 'Copy request';
+    }
+
+    form.addEventListener('input', () => {
+      if (!fallback.hidden) updateDraft();
+    });
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(manual.value);
+        copy.textContent = 'Request copied';
+      } catch {
+        manual.hidden = false;
+        manual.focus();
+        manual.select();
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (send.disabled) return;
+      send.disabled = true;
+      fallback.hidden = true;
+      manual.hidden = true;
+      status.textContent = 'Sending your message…';
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 10000);
+      try {
+        const endpoint = new URL(form.action);
+        endpoint.pathname = '/ajax' + endpoint.pathname;
+        const data = new FormData(form);
+        // Redirect and automatic replies apply only to the native form submission.
+        data.delete('_next');
+        data.delete('_autoresponse');
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data,
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error('Submission failed');
+        const result = await response.json();
+        if (result.success !== true && result.success !== 'true') throw new Error('Unconfirmed submission');
+        window.location.assign('/support/thanks/');
+      } catch {
+        status.textContent = 'We couldn’t confirm delivery. Your message is still here.';
+        updateDraft();
+        fallback.hidden = false;
+      } finally {
+        window.clearTimeout(timer);
+        send.disabled = false;
+      }
+    });
+  });
+</script>
