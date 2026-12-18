@@ -456,3 +456,21 @@ export const productTourScreenshots = [
     alt: 'Warranty Countdown report with expired and upcoming warranty items.',
   },
 ] as const;
+
+export const preparednessScreen = {
+  src: 'assets/screenshots/macOS/mac-preparedness.webp',
+  title: 'Preparedness',
+  body: 'Compare days on hand with a 14-day goal for four people.',
+  alt: 'Preparedness on Mac shows 9 days of water, at least 25 days of food, 3 days of gasoline and 20 days of propane.',
+  width: 1428,
+  height: 1283,
+};
+
+export const operatingManualScreen = {
+  src: 'assets/screenshots/macOS/mac-operating-manual.webp',
+  title: 'Operating Manual',
+  body: 'Find the propane shutoff instructions under Heating and fuel.',
+  alt: 'Cedar Ridge Homestead’s Operating Manual on Mac with Heating and fuel selected, a propane shutoff procedure and templates for heating and fuel deliveries.',
+  width: 1428,
+  height: 1283,
+};

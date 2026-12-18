@@ -1,4 +1,6 @@
 ---
+import AppScreenshot from './AppScreenshot.astro';
+import type { ComponentProps } from 'astro/types';
 import Layout from '../layouts/Layout.astro';
 import Showcase from './Showcase.astro';
 import CTA from './CTA.astro';
@@ -13,7 +15,7 @@ interface Props {
   eyebrow: string;
   h1: string;
   intro: string;
-  sections: { title: string; body: string[] }[];
+  sections: { title: string; body: string[]; screenshot?: ComponentProps<typeof AppScreenshot> }[];
   /** Curated links to informational guides. Feature pages and guides link both ways. */
   guides?: Array<{ title: string; href: string; summary: string }>;
   screenshots: Array<
@@ -60,7 +62,15 @@ const jsonLd = {
 
   <section class="feature-rows">
     {rows.map(({ section, shot }, index) =>
-      shot ? (
+      section.screenshot ? (
+        <section class="showcase">
+          <div class="showcase-copy">
+            <h2>{section.title}</h2>
+            {section.body.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <AppScreenshot {...section.screenshot} />
+        </section>
+      ) : shot ? (
         <Showcase heading={section.title} body={section.body} src={shot.src} alt={shot.alt} caption={shot.title} reverse={index % 2 === 1} />
       ) : (
         <article class="copy-block feature-row-text-only">
